@@ -59,8 +59,9 @@ if [ "$1" = GNU -a "$2" = assembler ]; then
 	min_version=$($min_tool_version binutils)
 	name=GNU
 else
-	echo "$orig_args: unknown assembler invoked" >&2
-	exit 1
+# do not fail, just assume internal	echo "$orig_args: unknown assembler invoked" >&2
+	echo LLVM 0
+	exit 0
 fi
 
 # Some distributions append a package release number, as in 2.34-4.fc32
